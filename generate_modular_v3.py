@@ -215,19 +215,7 @@ def build_v3_stand_and_drawer():
     stand = stand - cs_cutout.extrude(FLOOR_MM + 1.5).translate([0.0, 0.0, -0.5])
 
     # 9 horizontal Standard (0.00 mm) snap-grooves on closed RIGHT end-cap (X = +100.0 mm)
-    def _side_groove_poly(zc: float):
-        return [
-            [zc - 1.92,  0.50],
-            [zc - 1.92,  0.00],
-            [zc - 1.11, -0.81],
-            [zc - 1.11, -1.08],
-            [zc - 1.33, -1.48],
-            [zc - 1.33, -1.85],
-            [zc + 1.20, -1.85],
-            [zc + 2.40,  0.00],
-            [zc + 2.40,  0.50],
-        ]
-
+    # Uses EXACT mod.stand_groove_poly(zc), 100% identical to the front and back faces.
     mat_right = np.array(
         [[0.0, 0.0, 1.0, 0.5 * WIDTH_MM], [1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0]],
         dtype=np.float64,
@@ -236,10 +224,10 @@ def build_v3_stand_and_drawer():
     side_g_parts = []
     for k in range(9):
         zc = side_z_base + (k + 0.5) * mod.GROOVE_PITCH_MM
-        y_edge = max(0.0, (zc + 2.4 - FRONT_TOE_MM) / np.tan(theta))
+        y_edge = max(0.0, (zc + 2.23 - FRONT_TOE_MM) / np.tan(theta))
         u_lo, u_hi = y_edge + 4.2, depth_v3 - y_edge - 4.2
         if u_hi - u_lo >= 10.0:
-            side_g_parts.append(mod.extrude_vw_along_u(_side_groove_poly(zc), u_lo, u_hi))
+            side_g_parts.append(mod.extrude_vw_along_u(mod.stand_groove_poly(zc), u_lo, u_hi))
     stand = stand - m3d.Manifold.batch_boolean(side_g_parts, m3d.OpType.Add).transform(mat_right)
 
     # Eco flat-bottom drawer (thinner 1.6 mm walls, 18.0 mm tray height, click-in detent latch bumps)
