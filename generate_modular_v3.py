@@ -266,7 +266,7 @@ def build_v3_stand_and_drawer():
     stand = stand - _make_detent_dimple(yf0, -1.0) - _make_detent_dimple(yb0, +1.0)
 
     dr_front = _extrude_yz_x(dr_full_yz, x_dr0, x_dr0 + DRAWER_CAP_T)
-    pull_w, pull_h, pull_d = 18.0, 9.0, 1.4
+    pull_w, pull_h, pull_d = 26.0, 11.0, 1.4
     pull_z_c = z_bot + 16.0
     pull_pts = [
         [x_dr0 - 0.5, y_mid - 0.5 * pull_w, pull_z_c - 0.5 * pull_h],
@@ -279,14 +279,14 @@ def build_v3_stand_and_drawer():
         [x_dr0 + pull_d, y_mid - 0.5 * pull_w + 0.8, pull_z_c + 0.5 * pull_h - pull_d * 1.5],
     ]
     tab_pts = [
-        [x_dr0 + 0.5, y_mid - 10.0, pull_z_c - 7.0],
-        [x_dr0 + 0.5, y_mid + 10.0, pull_z_c - 7.0],
-        [x_dr0 + 0.5, y_mid + 10.0, pull_z_c - 1.5],
-        [x_dr0 + 0.5, y_mid - 10.0, pull_z_c - 1.5],
-        [x_dr0 - 2.4, y_mid - 9.5, pull_z_c - 3.6],
-        [x_dr0 - 2.4, y_mid + 9.5, pull_z_c - 3.6],
-        [x_dr0 - 2.4, y_mid + 9.5, pull_z_c - 1.5],
-        [x_dr0 - 2.4, y_mid - 9.5, pull_z_c - 1.5],
+        [x_dr0 + 0.5, y_mid - 14.0, pull_z_c - 10.5],
+        [x_dr0 + 0.5, y_mid + 14.0, pull_z_c - 10.5],
+        [x_dr0 + 0.5, y_mid + 14.0, pull_z_c - 1.5],
+        [x_dr0 + 0.5, y_mid - 14.0, pull_z_c - 1.5],
+        [x_dr0 - 5.0, y_mid - 13.5, pull_z_c - 4.0],
+        [x_dr0 - 5.0, y_mid + 13.5, pull_z_c - 4.0],
+        [x_dr0 - 5.0, y_mid + 13.5, pull_z_c - 1.5],
+        [x_dr0 - 5.0, y_mid - 13.5, pull_z_c - 1.5],
     ]
     dr_front = (dr_front - m3d.Manifold.hull_points(pull_pts)) + m3d.Manifold.hull_points(tab_pts)
     dr_rear = _extrude_yz_x(dr_full_yz, x_dr1 - DRAWER_WALL, x_dr1)
